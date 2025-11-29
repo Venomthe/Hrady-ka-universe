@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hardy Universe</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #661111 0%, #220000 55%, #050000 100%);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* LOADER */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #050000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+      transition: opacity 0.6s ease;
+    }
+    #loader h1 {
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: #ff4a5f;
+      text-shadow: 0 0 8px #ff4a5f, 0 0 18px #ff8aa0;
+    }
+    #loader .bar {
+      width: 170px;
+      height: 7px;
+      border-radius: 999px;
+      background: #3b0005;
+      overflow: hidden;
+    }
+    #loader .bar-inner {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #ff4a5f, #ff9ba9);
+      animation: loadbar 2.5s linear forwards;
+    }
+    @keyframes loadbar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .wrapper {
+      padding: 30px 12px 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 380px;           /* slightly wider */
+      min-height: 640px;          /* longer interface */
+      background: radial-gradient(circle at top, #7a1120 0%, #290009 55%, #080006 100%);
+      border-radius: 28px;
+      padding: 32px 22px 46px;
+      box-shadow: 0 0 34px rgba(255, 40, 80, 0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* FLOATING BUBBLES */
+    .bubble {
+      position: absolute;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 120, 160, 0.7);
+      background: rgba(255, 80, 120, 0.15);
+      filter: blur(0.3px);
+      animation: floatUp 12s linear infinite;
+    }
+    .bubble:nth-child(1) { left: 6%; bottom: -70px; animation-duration: 14s; }
+    .bubble:nth-child(2) { left: 26%; bottom: -90px; animation-duration: 12s; animation-delay: 2s; }
+    .bubble:nth-child(3) { right: 22%; bottom: -80px; animation-duration: 16s; animation-delay: 4s; }
+    .bubble:nth-child(4) { right: 8%; bottom: -100px; animation-duration: 13s; animation-delay: 6s; }
+
+    @keyframes floatUp {
+      0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+      10%  { opacity: 0.7; }
+      50%  { transform: translate3d(10px, -160px, 0); opacity: 1; }
+      100% { transform: translate3d(-10px, -300px, 0); opacity: 0; }
+    }
+
+    /* PROFILE IMAGE */
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      overflow: hidden;
+      border: 3px solid #ff4a5f;
+      box-shadow: 0 0 20px rgba(255, 60, 100, 0.95);
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .name {
+      text-align: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin-bottom: 4px;
+      color: #ffe5ea;
+      text-shadow: 0 0 10px #ff4a5f;
+    }
+
+    .role {
+      text-align: center;
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+    }
+
+    .divider {
+      width: 44px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff4a5f, transparent);
+      margin-bottom: 10px;
+    }
+
+    .tag-box {
+      margin-top: 4px;
+      margin-bottom: 16px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 90, 120, 0.24), rgba(160, 10, 40, 0.8));
+      border: 1px solid rgba(255, 150, 180, 0.7);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    /* INFO LIST TO MAKE CARD LONGER */
+    .info-list {
+      list-style: none;
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+    .info-list li {
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      opacity: 0.92;
+    }
+    .info-label {
+      font-weight: 600;
+      color: #ffd2dd;
+    }
+    .info-value {
+      text-align: right;
+    }
+
+    .bio {
+      font-size: 0.88rem;
+      line-height: 1.5;
+      opacity: 0.9;
+      margin-bottom: 14px;
+    }
+
+    .grid {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .grid button {
+      border: none;
+      outline: none;
+      border-radius: 18px;
+      padding: 14px 6px;
+      background: linear-gradient(145deg, #ff4a5f, #b01230);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 0 16px rgba(255, 50, 90, 0.8);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .grid button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 22px rgba(255, 80, 120, 0.95);
+      filter: brightness(1.08);
+    }
+
+    .grid button:active {
+      transform: translateY(1px) scale(0.98);
+      box-shadow: 0 0 10px rgba(255, 60, 100, 0.7);
+    }
+
+    @media (min-width: 480px) {
+      .card {
+        padding-inline: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <h1>HARDY UNIVERSE LOADING...</h1>
+    <div class="bar">
+      <div class="bar-inner"></div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="wrapper">
+    <div class="card">
+      <!-- animated bubbles -->
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+      <div class="bubble"></div>
+
+      <!-- PROFILE PICTURE -->
+      <div class="avatar">
+        <img src="Screenshot_20251129-174749.jpeg" alt="Hardy profile" />
+      </div>
+
+      <div class="name">Hardy</div>
+      <div class="role">Moderator • Staff • Helper</div>
+
+      <!-- INFO SECTION -->
+      <div class="section-title">INFO</div>
+      <div class="divider"></div>
+      <ul class="info-list">
+        <li>
+          <span class="info-label">Name</span>
+          <span class="info-value">Hardy</span>
+        </li>
+        <li>
+          <span class="info-label">Role</span>
+          <span class="info-value">Moderator, Staff, Helper</span>
+        </li>
+        <li>
+          <span class="info-label">Community</span>
+          <span class="info-value">Ahmed Gaming Era</span>
+        </li>
+        <li>
+          <span class="info-label">Status</span>
+          <span class="info-value">Always online (almost)</span>
+        </li>
+      </ul>
+      <p class="bio">
+        Friendly mod keeping chats clean, helping new members, and building the Hardy Universe vibes every day.
+      </p>
+
+      <!-- PROJECTS -->
+      <div class="section-title">MY PROJECTS</div>
+      <div class="divider"></div>
+      <div class="tag-box">Coming Soon</div>
+
+      <!-- MOD / STAFF LINKS -->
+      <div class="section-title">MOD / STAFF</div>
+      <div class="divider"></div>
+      <div class="grid">
+        <button onclick="window.open('https://discord.gg/ahmedgamingera', '_blank')">
+          Ahmed Gaming Era
+        </button>
+        <button>The Hangout Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hide loader after a short delay
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        const loader = document.getElementById("loader");
+        loader.style.opacity = "0";
+        setTimeout(() => loader.style.display = "none", 600);
+      }, 2500);
+    });
+  </script>
+</body>
+</html>
